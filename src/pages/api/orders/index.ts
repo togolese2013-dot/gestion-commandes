@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { isAuthenticated, getCurrentUser } from '../../../lib/auth';
 import { createOrder, getAllOrders } from '../../../lib/orders';
-import { sendNewOrderWebhook } from '../../../lib/webhook';
+import { sendNewOrderWhatsApp } from '../../../lib/whatsapp';
 import { broadcastToAdmins, broadcastBadgeUpdate } from '../../../lib/sse';
 import { logActivity } from '../../../lib/audit';
 import { getDb } from '../../../lib/db';
@@ -97,7 +97,7 @@ export const POST: APIRoute = async ({ request }) => {
       })),
     }, performedBy);
 
-    sendNewOrderWebhook(order);
+    sendNewOrderWhatsApp(order).catch((err) => console.error('[WhatsApp nouvelle_commande]', err));
     broadcastToAdmins('new_order', order);
     broadcastBadgeUpdate();
     logActivity({ action: 'order.created', entity_type: 'order', entity_id: order.id, entity_ref: order.order_number, performed_by: performedBy, details: { client: order.client_name, total: order.total_amount } });

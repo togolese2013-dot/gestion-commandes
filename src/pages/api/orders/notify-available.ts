@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { isAuthenticated } from '../../../lib/auth';
 import { getDb } from '../../../lib/db';
 import { getOrderById } from '../../../lib/orders';
-import { sendOrderReadyWebhook } from '../../../lib/webhook';
+import { sendOrderReadyWhatsApp } from '../../../lib/whatsapp';
 
 export const GET: APIRoute = async ({ request }) => {
   if (!isAuthenticated(request)) {
@@ -41,7 +41,7 @@ export const POST: APIRoute = async ({ request }) => {
     const order = getOrderById(row.id);
     if (!order) { failed.push(`#${row.id}`); continue; }
     try {
-      await sendOrderReadyWebhook(order);
+      await sendOrderReadyWhatsApp(order);
       sent.push(order.order_number!);
     } catch {
       failed.push(order.order_number!);

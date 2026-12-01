@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { createInquiry, getAllInquiries } from '../../lib/inquiries';
 import { requireAuth } from '../../lib/auth';
-import { sendNewInquiryWebhook } from '../../lib/webhook';
+import { sendNewInquiryWhatsApp } from '../../lib/whatsapp';
 import { broadcastToAdmins, broadcastBadgeUpdate } from '../../lib/sse';
 import { logActivity } from '../../lib/audit';
 import { uploadBase64ToR2, isR2Configured } from '../../lib/r2';
@@ -12,7 +12,8 @@ export const POST: APIRoute = async (context) => {
 
     const client_name = formData.get('client_name')?.toString();
     const client_phone = formData.get('client_phone')?.toString();
-    const delivery_type = formData.get('delivery_type')?.toString() || 'avion';
+    const raw_delivery_type = formData.get('delivery_type')?.toString() || 'avion';
+    const delivery_type: 'avion' | 'bateau' = raw_delivery_type === 'bateau' ? 'bateau' : 'avion';
     const products_str = formData.get('products')?.toString();
     const desired_deadline = formData.get('desired_deadline')?.toString() || '';
 
@@ -85,7 +86,7 @@ export const POST: APIRoute = async (context) => {
     });
 
     // Notify owner via WhatsApp (fire-and-forget)
-    sendNewInquiryWebhook(inquiry).catch((err) => console.error('[inquiries.ts] Webhook error:', err));
+    sendNewInquiryWhatsApp(inquiry).catch((err) => console.error('[WhatsApp nouvelle_demande]', err));
     broadcastToAdmins('inquiry_new', inquiry);
     broadcastBadgeUpdate();
     logActivity({ action: 'inquiry.created', entity_type: 'inquiry', entity_id: inquiry.id, entity_ref: inquiry.client_name, performed_by: inquiry.client_name });

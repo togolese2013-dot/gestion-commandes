@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getInquiryById, updateInquiry } from '../../../lib/inquiries';
 import { createDevisFromData } from '../../../lib/devis';
-import { sendDevisWebhook } from '../../../lib/webhook';
+import { sendDevisWhatsApp } from '../../../lib/whatsapp';
 import { getEnv } from '../../../lib/env';
 import { broadcastToAdmins, broadcastBadgeUpdate } from '../../../lib/sse';
 import { logActivity } from '../../../lib/audit';
@@ -74,7 +74,7 @@ export const POST: APIRoute = async (context) => {
     // Send WhatsApp notification to client
     const siteUrl = getEnv('PUBLIC_SITE_URL');
     const share_url = `${siteUrl}/commande/d/${devis.devis_number}`;
-    await sendDevisWebhook(inquiry, devis.devis_number, share_url);
+    await sendDevisWhatsApp(inquiry, devis.devis_number, share_url);
 
     // Return devis with access token for creating client link
     return new Response(

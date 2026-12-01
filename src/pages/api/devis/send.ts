@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getDevisById } from '../../../lib/devis';
 import { getInquiryById } from '../../../lib/inquiries';
-import { sendDevisWebhook } from '../../../lib/webhook';
+import { sendDevisWhatsApp } from '../../../lib/whatsapp';
 import { requireAuth } from '../../../lib/auth';
 
 export const POST: APIRoute = async (context) => {
@@ -31,8 +31,8 @@ export const POST: APIRoute = async (context) => {
     // Generate share URL
     const shareUrl = `${context.url.origin}/devis/${devis.id}`;
 
-    // Send webhook
-    sendDevisWebhook(inquiry, devis.devis_number, shareUrl);
+    // Send WhatsApp
+    await sendDevisWhatsApp(inquiry, devis.devis_number, shareUrl);
 
     return new Response(JSON.stringify({
       success: true,

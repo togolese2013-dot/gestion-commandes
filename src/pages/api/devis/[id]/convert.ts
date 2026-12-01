@@ -3,7 +3,7 @@ import { requireAuth } from '../../../../lib/auth';
 import { getDevisById } from '../../../../lib/devis';
 import { getInquiryById, updateInquiry } from '../../../../lib/inquiries';
 import { createOrder } from '../../../../lib/orders';
-import { sendNewOrderWebhook } from '../../../../lib/webhook';
+import { sendNewOrderWhatsApp } from '../../../../lib/whatsapp';
 
 export const POST: APIRoute = async (context) => {
   const redirect = requireAuth(context);
@@ -66,9 +66,9 @@ export const POST: APIRoute = async (context) => {
 
     // Notify client via WhatsApp
     try {
-      await sendNewOrderWebhook(order);
-    } catch (webhookErr) {
-      console.error('[Webhook new_order on convert failed]', webhookErr);
+      await sendNewOrderWhatsApp(order);
+    } catch (whatsappErr) {
+      console.error('[WhatsApp new_order on convert failed]', whatsappErr);
     }
 
     return new Response(JSON.stringify({
