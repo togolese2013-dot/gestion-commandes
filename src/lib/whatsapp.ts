@@ -269,7 +269,7 @@ export async function sendPaymentWhatsApp(order: Order, amountPaid: number, paym
         { type: 'text', text: Number(amountPaid).toLocaleString('fr-FR') },
         { type: 'text', text: paymentMethod || 'Non spécifié' },
         { type: 'text', text: Number(order.remaining_balance).toLocaleString('fr-FR') },
-        { type: 'text', text: `${siteUrl}/commande/${order.order_number}` },
+        { type: 'text', text: `${siteUrl}/${order.order_number}` },
       ] },
     ]
   );
