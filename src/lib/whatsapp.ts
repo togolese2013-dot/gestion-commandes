@@ -96,13 +96,14 @@ async function sendTemplate(
  */
 export async function sendProductsPaidWhatsApp(order: Order): Promise<void> {
   const orderNumber = order.order_number ?? '';
+  const siteUrl = getEnv('PUBLIC_TRACKING_SITE_URL') ?? 'https://commandes.togolese.tg';
   const components = [
     {
       type: 'body',
       parameters: [
         { type: 'text', text: order.client_name },
         { type: 'text', text: orderNumber },
-        { type: 'text', text: orderNumber }, // {{3}} = numéro dans le lien
+        { type: 'text', text: `${siteUrl}/${orderNumber}` },
       ],
     },
   ];
