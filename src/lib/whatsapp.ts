@@ -92,7 +92,7 @@ async function sendTemplate(
  * Template: produits_payes
  *   Body {{1}} = client_name
  *   Body {{2}} = order_number (affiché)
- *   Body {{3}} = order_number (dans le lien https://togolese.tg/commande/CMD-...)
+ *   Body {{3}} = order_url (https://commandes.togolese.tg/CMD-...)
  */
 export async function sendProductsPaidWhatsApp(order: Order): Promise<void> {
   const orderNumber = order.order_number ?? '';
