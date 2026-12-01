@@ -1,5 +1,59 @@
 togolese.fr, www.togolese.fr {
-    reverse_proxy localhost:4321
+    redir https://togolese.tg/commande 308
+}
+
+app.togolese.fr {
+    redir https://commandes.togolese.tg 308
+}
+
+togolese.tg, www.togolese.tg {
+    @appExact path /commande
+    handle @appExact {
+        rewrite * /
+        reverse_proxy localhost:4321
+    }
+
+    @appOrder path /commande/CMD-*
+    handle @appOrder {
+        uri strip_prefix /commande
+        rewrite * /commande{uri}
+        reverse_proxy localhost:4321
+    }
+
+    @appDemande path /commande/demande
+    handle @appDemande {
+        rewrite * /demande
+        reverse_proxy localhost:4321
+    }
+
+    @appDevis path /commande/devis/*
+    handle @appDevis {
+        uri strip_prefix /commande
+        reverse_proxy localhost:4321
+    }
+
+    @appSuivi path /commande/suivi/*
+    handle @appSuivi {
+        uri strip_prefix /commande
+        reverse_proxy localhost:4321
+    }
+
+    @appD path /commande/d/*
+    handle @appD {
+        uri strip_prefix /commande
+        reverse_proxy localhost:4321
+    }
+
+    @appApi path /commande/api/*
+    handle @appApi {
+        uri strip_prefix /commande
+        reverse_proxy localhost:4321
+    }
+
+    @adminOrLogin path /admin* /login
+    handle @adminOrLogin {
+        redir https://commandes.togolese.tg 308
+    }
 
     encode gzip
 
@@ -12,6 +66,49 @@ togolese.fr, www.togolese.fr {
 
     log {
         output file /var/log/caddy/togolese.log {
+            roll_size 10mb
+            roll_keep 5
+        }
+    }
+}
+
+commandes.togolese.tg {
+    @root path /
+    handle @root {
+        rewrite * /admin/orders
+        reverse_proxy localhost:4321
+    }
+
+    @login path /login
+    handle @login {
+        reverse_proxy localhost:4321
+    }
+
+    @api path /api/*
+    handle @api {
+        reverse_proxy localhost:4321
+    }
+
+    @admin path /admin*
+    handle @admin {
+        reverse_proxy localhost:4321
+    }
+
+    redir / / 308
+
+    reverse_proxy localhost:4321
+
+    encode gzip
+
+    header {
+        X-Frame-Options DENY
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        -Server
+    }
+
+    log {
+        output file /var/log/caddy/commandes-togolese.log {
             roll_size 10mb
             roll_keep 5
         }

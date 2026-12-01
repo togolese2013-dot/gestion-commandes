@@ -405,6 +405,10 @@ Tourne séparément sur Oracle Cloud (`n8n.togolese.fr`).
 
 | Date | Changement |
 |------|-----------|
+| 2026-06-26 | Pages impression remboursement : `/admin/print/remboursement/[numero]` (lettre d'engagement) + `/admin/print/remboursement/bon/[numero]` (bon de remboursement / quittance) — accessibles uniquement si commande `annulee` |
+| 2026-06-26 | Notification `order_ready` migrée N8N → WhatsApp Cloud API direct (template `commande_disponible`, 4 params : nom, numéro, reste à payer, lien) |
+| 2026-06-26 | Fix annulation commande : notifications décroché du cycle requête (`setTimeout`) + timeout 10s sur fetch WhatsApp — spinner ne bloque plus 4 min |
+| 2026-06-26 | Template WhatsApp `commande_annulee` soumis à Meta (3 params : nom, numéro commande, raison) |
 | 2026-06-17 | Fix `/api/inquiries/confirm` : auth N8N secret → cookie session admin |
 | 2026-06-17 | Ajout `N8N_WEBHOOK_DEVIS_SENT` dans `.env` Hetzner (notification WhatsApp devis) |
 | 2026-05-29 | Migration Railway → Hetzner CX22 (Docker + Caddy + Cloudflare) |
@@ -431,6 +435,8 @@ Tourne séparément sur Oracle Cloud (`n8n.togolese.fr`).
 | SESSION_SECRET | Valeur par défaut non sécurisée — à changer impérativement en prod |
 | `ACTIVE_MODAL = 'a'` | Constante hardcodée dans `inquiries.astro` — seule la modale A est active |
 | N8N_API_SECRET | Non vérifié côté Astro pour l'instant — les webhooks N8N ne sont pas authentifiés en entrée |
+| WhatsApp `commande_annulee` | Template soumis à Meta le 2026-06-26 — en attente d'approbation (24-48h) |
+| WhatsApp Cloud API | Access token dans `.env` (WHATSAPP_ACCESS_TOKEN) — token permanent à renouveler si expiré |
 | Pas de pagination | `getAllInquiries()` et `getAllOrders()` chargent tout en mémoire |
 | `inquiries` JS array stale | Après action admin (envoi devis), l'array JS n'est pas mis à jour — certaines données peuvent être désynchronisées sans rechargement de page |
 
@@ -449,4 +455,4 @@ npm run preview      # Prévisualiser le build
 
 ---
 
-*Fin du document de handoff — Togolese Gestion Commandes — 2026-06-17*
+*Fin du document de handoff — Togolese Gestion Commandes — 2026-06-26*

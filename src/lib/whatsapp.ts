@@ -92,7 +92,7 @@ async function sendTemplate(
  * Template: produits_payes
  *   Body {{1}} = client_name
  *   Body {{2}} = order_number (affiché)
- *   Body {{3}} = order_number (dans le lien https://togolese.fr/commande/{{3}})
+ *   Body {{3}} = order_number (dans le lien https://togolese.tg/commande/CMD-...)
  */
 export async function sendProductsPaidWhatsApp(order: Order): Promise<void> {
   const orderNumber = order.order_number ?? '';
@@ -124,7 +124,7 @@ export async function sendProductsPaidWhatsApp(order: Order): Promise<void> {
  *   Body {{4}} = order_url (lien de suivi)
  */
 export async function sendOrderReadyWhatsApp(order: Order): Promise<void> {
-  const siteUrl = getEnv('PUBLIC_SITE_URL') ?? 'https://togolese.fr';
+  const siteUrl = getEnv('PUBLIC_SITE_URL') ?? 'https://togolese.tg';
   const orderNumber = order.order_number ?? '';
   const remaining = String(Number(order.remaining_balance).toLocaleString('fr-FR'));
   const orderUrl = `${siteUrl}/commande/${orderNumber}`;

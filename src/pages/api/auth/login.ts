@@ -3,6 +3,10 @@ import { checkUserCredentials, buildSessionCookieHeader } from '../../../lib/aut
 import { logActivity } from '../../../lib/audit';
 
 export const POST: APIRoute = async ({ request }) => {
+  const url = new URL(request.url);
+  const isApp = url.hostname === 'commandes.togolese.tg';
+  const loginUrl = isApp ? '/login?error=1' : '/login?error=1';
+  const ordersUrl = isApp ? '/admin/orders' : '/admin/orders';
   const formData = await request.formData();
   const username = formData.get('username')?.toString().trim() ?? '';
   const password = formData.get('password')?.toString() ?? '';
@@ -13,7 +17,7 @@ export const POST: APIRoute = async ({ request }) => {
     logActivity({ action: 'auth.login_failed', entity_type: 'auth', performed_by: username });
     return new Response(null, {
       status: 303,
-      headers: { Location: '/login?error=1' },
+      headers: { Location: loginUrl },
     });
   }
 
@@ -21,7 +25,7 @@ export const POST: APIRoute = async ({ request }) => {
   return new Response(null, {
     status: 303,
     headers: {
-      Location: '/admin/orders',
+      Location: ordersUrl,
       'Set-Cookie': buildSessionCookieHeader(user.id),
     },
   });

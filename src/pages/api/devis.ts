@@ -28,7 +28,7 @@ export const POST: APIRoute = async (context) => {
     const devis = createDevis(inquiry_id);
 
     // Generate share URL
-    const shareUrl = `${context.url.origin}/devis/${devis.id}`;
+    const shareUrl = `${context.url.origin}/commande/devis/${devis.id}`;
 
     return new Response(JSON.stringify({
       success: true,

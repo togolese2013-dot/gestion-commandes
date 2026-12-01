@@ -73,7 +73,7 @@ export const POST: APIRoute = async (context) => {
 
     // Send WhatsApp notification to client
     const siteUrl = getEnv('PUBLIC_SITE_URL');
-    const share_url = `${siteUrl}/d/${devis.devis_number}`;
+    const share_url = `${siteUrl}/commande/d/${devis.devis_number}`;
     await sendDevisWebhook(inquiry, devis.devis_number, share_url);
 
     // Return devis with access token for creating client link
