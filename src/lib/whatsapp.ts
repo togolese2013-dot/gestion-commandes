@@ -222,6 +222,7 @@ export async function sendOrderCancelledWhatsApp(order: Order, reason = ''): Pro
  */
 export async function sendNewOrderWhatsApp(order: Order): Promise<void> {
   const delivery = order.delivery_type === 'avion' ? 'EXPRESS (4-14 jours)' : 'ECO (30-45 jours)';
+  const siteUrl = getEnv('PUBLIC_SITE_URL') ?? 'https://togolese.tg';
   const productsText = (order.products ?? [])
     .map((p: any) => `${p.name} (${p.condition ?? p.state ?? ''}) x${p.quantity}`)
     .join(', ') || 'N/A';
@@ -233,12 +234,13 @@ export async function sendNewOrderWhatsApp(order: Order): Promise<void> {
     [
       { type: 'body', parameters: [
         { type: 'text', text: order.client_name },
-        { type: 'text', text: order.order_number },
+        { type: 'text', text: order.order_number ?? '' },
         { type: 'text', text: productsText },
         { type: 'text', text: delivery },
         { type: 'text', text: Number(order.total_amount).toLocaleString('fr-FR') },
         { type: 'text', text: Number(order.deposit).toLocaleString('fr-FR') },
         { type: 'text', text: Number(order.remaining_balance).toLocaleString('fr-FR') },
+        { type: 'text', text: `${siteUrl}/commande/${order.order_number}` },
       ] },
     ]
   );
