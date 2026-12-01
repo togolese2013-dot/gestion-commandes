@@ -124,10 +124,10 @@ export async function sendProductsPaidWhatsApp(order: Order): Promise<void> {
  *   Body {{4}} = order_url (lien de suivi)
  */
 export async function sendOrderReadyWhatsApp(order: Order): Promise<void> {
-  const siteUrl = getEnv('PUBLIC_SITE_URL') ?? 'https://togolese.tg';
+  const siteUrl = getEnv('PUBLIC_TRACKING_SITE_URL') ?? 'https://commandes.togolese.tg';
   const orderNumber = order.order_number ?? '';
   const remaining = String(Number(order.remaining_balance).toLocaleString('fr-FR'));
-  const orderUrl = `${siteUrl}/commande/${orderNumber}`;
+  const orderUrl = `${siteUrl}/${orderNumber}`;
 
   const components = [
     {
@@ -222,7 +222,7 @@ export async function sendOrderCancelledWhatsApp(order: Order, reason = ''): Pro
  */
 export async function sendNewOrderWhatsApp(order: Order): Promise<void> {
   const delivery = order.delivery_type === 'avion' ? 'EXPRESS (4-14 jours)' : 'ECO (30-45 jours)';
-  const siteUrl = getEnv('PUBLIC_SITE_URL') ?? 'https://togolese.tg';
+  const siteUrl = getEnv('PUBLIC_TRACKING_SITE_URL') ?? 'https://commandes.togolese.tg';
   const productsText = (order.products ?? [])
     .map((p: any) => `${p.name} (${p.condition ?? p.state ?? ''}) x${p.quantity}`)
     .join(', ') || 'N/A';
@@ -240,7 +240,7 @@ export async function sendNewOrderWhatsApp(order: Order): Promise<void> {
         { type: 'text', text: Number(order.total_amount).toLocaleString('fr-FR') },
         { type: 'text', text: Number(order.deposit).toLocaleString('fr-FR') },
         { type: 'text', text: Number(order.remaining_balance).toLocaleString('fr-FR') },
-        { type: 'text', text: `${siteUrl}/commande/${order.order_number}` },
+        { type: 'text', text: `${siteUrl}/${order.order_number}` },
       ] },
     ]
   );
@@ -257,7 +257,7 @@ export async function sendNewOrderWhatsApp(order: Order): Promise<void> {
  *   Body {{6}} = order_url
  */
 export async function sendPaymentWhatsApp(order: Order, amountPaid: number, paymentMethod = ''): Promise<void> {
-  const siteUrl = getEnv('PUBLIC_SITE_URL') ?? 'https://togolese.tg';
+  const siteUrl = getEnv('PUBLIC_TRACKING_SITE_URL') ?? 'https://commandes.togolese.tg';
   await sendTemplate(
     getEnv('OWNER_WHATSAPP_PHONE', '22890226491'),
     'paiement_recu',
